@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year!</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;600&display=swap">
+<style>
+
+:root{color-scheme:dark;--bg:#1a0508;--ink:#fff4ee;--dim:#e8c3bd;--pink:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.logo{font-family:"Dela Gothic One","Golos Text",system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0;padding-bottom:.16em}
+h1{font-size:clamp(44px,7.5vw,104px)}h2{font-size:clamp(30px,4vw,52px)}
+p{margin:18px 0 0;max-width:44ch;color:var(--dim)}
+a,button{color:var(--ink)}
+button{font:600 16px/1 "Golos Text",system-ui,sans-serif;border:0;border-radius:4px;min-height:48px;padding:0 24px;cursor:pointer;background:#6e1620}
+button.main{background:var(--pink);color:#2a1c05}
+button:hover{filter:brightness(1.15)}:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#stage{position:fixed;inset:0;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+canvas:active{cursor:grabbing}canvas:focus-visible{outline-offset:-3px}
+nav{position:fixed;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:4px 26px;padding:10px clamp(18px,5vw,72px);background:linear-gradient(#1a0508e6,#1a050800)}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px}
+nav a:hover{color:var(--pink)}#sound{background:none;padding:0;width:44px;min-height:44px;display:grid;place-items:center}#sound[aria-pressed=false] .on,#sound[aria-pressed=true] .off{display:none}#sound[aria-pressed=true]{color:var(--pink)}
+.logo{flex:1;padding:0!important;font-size:22px!important}
+main{position:relative;z-index:1;pointer-events:none}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px clamp(18px,5vw,72px)}
+section>*{width:min(42%,520px)}
+section p,section h1,section h2,section button,.row,footer{pointer-events:auto}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.right{align-items:flex-end}.right p{max-width:none}
+@media(max-aspect-ratio:11/10){
+ section{justify-content:flex-end;align-items:stretch;padding:0;}
+ section>*{width:auto;margin:0;padding:0 18px;background:#1a0508d9}
+ section>:first-child{padding-top:20px;background:linear-gradient(#1a050800,#1a0508d9 20px)}
+ section>p{padding-top:12px;max-width:none}section>.row{margin:0;padding-top:18px;gap:8px}section button{padding:0 14px}section>:last-child{padding-bottom:26px}
+ nav{gap:16px;padding-inline:18px}nav a{font-size:15px}.logo{display:none!important}nav{justify-content:space-between}
+}
+</style>
+<div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="Santa flies his sleigh around the tree while an elf waves. Turn the scene with a mouse, finger or arrow keys"></canvas></div>
+<nav aria-label="Sections"><a class="logo" href="#top">Happy New Year</a><a href="#bloom">Santa</a><a href="#petals">Snow</a><a href="#bonsai">Elf</a><a href="#wishes">Wishes</a><a href="#source">Code</a><button id="lang" type="button">RU</button><button id="sound" aria-label="Choose music" aria-pressed="false" aria-expanded="false" aria-controls="tunes" title="Music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" stroke-linejoin="round"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></nav>
+<style>
+#tunes{position:fixed;z-index:3;top:66px;right:clamp(12px,5vw,72px);width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow-y:auto;background:#330b11;border-radius:8px;padding:16px;box-shadow:0 18px 50px #000a}
+#tunes[hidden]{display:none}#tunes h2{font-size:20px}#tunes p{font-size:14px;line-height:1.45;margin:10px 0 0}
+#tunes ul{list-style:none;margin:6px 0 0;padding:0}#tunes li{display:flex;gap:4px}
+#tunes li button{background:none;padding:0 12px;min-height:46px;text-align:left;font-weight:400;line-height:1.25}
+#tunes li button:first-child{flex:1;overflow-wrap:anywhere}#tunes li button:hover{background:#4a1119}
+#tunes li [aria-pressed=true]{background:var(--pink)!important;color:#2a1c05;font-weight:600}
+#files{position:absolute;opacity:0;width:1px;height:1px}
+#tunes label{display:grid;place-items:center;min-height:48px;margin-top:12px;border-radius:4px;background:#9c2231;font-weight:600;cursor:pointer}
+#tunes label:hover{filter:brightness(1.15)}#files:focus-visible+label{outline:2px solid var(--pink);outline-offset:3px}
+</style>
+<div id="tunes" role="group" aria-label="Choose music" hidden><h2>Music</h2><ul id="list"></ul>
+<input type="file" disabled hidden id="files" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac" multiple>
+<p id="note" role="status">Only Christmas songs play here.</p></div>
+<style>
+#spot{position:fixed;z-index:3;right:clamp(12px,2vw,28px);bottom:max(12px,env(safe-area-inset-bottom));width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow-y:auto;background:#330b11;border-radius:12px;padding:14px;box-shadow:0 18px 50px #000a}
+#spot[hidden]{display:block;visibility:hidden;opacity:0}#spot header{display:flex;align-items:center;gap:8px}#spot h2{flex:1;font-size:20px}
+#spot form{display:flex;gap:8px;margin:8px 0 12px}#spot button{min-height:44px;padding:0 14px}
+#want{flex:1;font:16px "Golos Text",system-ui,sans-serif;color:var(--ink);background:#4a1119;border:0;border-radius:4px;padding:0 12px;min-height:44px}
+#want::placeholder{color:var(--dim)}#spot #deck button{display:block;width:100%;margin-top:4px;padding:8px 12px;text-align:left;font-weight:400;line-height:1.3}#deck iframe{display:block;width:100%;border:0;border-radius:12px}#spot p{font-size:14px;line-height:1.45;margin:10px 0 0;max-width:none}
+</style>
+<div id="spot" role="group" aria-label="Spotify" hidden><header><h2>Spotify</h2><button id="fold">Hide</button></header>
+<form id="ask"><input id="want" aria-label="Spotify link or song name" autocomplete="off"><button class="main">Search</button></form>
+<div id="deck"></div><p id="hint" role="status"></p></div>
+<style>
+#dock{position:fixed;z-index:4;left:clamp(12px,2vw,28px);bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100vw - 24px)}
+#dock>button:not(#mini){display:none}#dock>button#mute:not(#mini){display:flex;align-items:center;min-height:56px;background:#6e1620}
+#mini{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:min(320px,calc(100vw - 24px));min-height:56px;padding:0 14px;border-radius:10px;background:#3d0d14;text-align:left;font-weight:400;box-shadow:0 10px 30px #0008}
+#mini[hidden]{display:none}#name{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600;line-height:1.3}
+#time{font-size:14px;font-variant-numeric:tabular-nums;color:var(--dim)}
+#bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--pink);transform-origin:0 0;transform:scaleX(0)}
+#mini span.eq{display:flex;align-items:flex-end;gap:3px;height:18px}.eq b{width:4px;height:100%;background:var(--pink);transform-origin:50% 100%;transform:scaleY(.25)}
+.live .eq b{animation:eq .9s ease-in-out infinite alternate}.live .eq b:nth-child(2){animation-delay:-.5s}.live .eq b:nth-child(3){animation-delay:-.25s}
+@keyframes eq{to{transform:scaleY(1)}}
+
+#words{position:fixed;z-index:1;display:none;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;inset:0 0 0 auto;width:52%;padding:45vh clamp(20px,5vw,80px) 50vh 0;-webkit-mask:linear-gradient(transparent 6%,#000 32%,#000 60%,transparent 90%);mask:linear-gradient(transparent 6%,#000 32%,#000 60%,transparent 90%)}
+#words::-webkit-scrollbar{display:none}
+#words button{display:block;width:100%;background:none;padding:12px 0;min-height:44px;text-align:left;font:400 clamp(22px,2.9vw,42px)/1.22 "Dela Gothic One","Golos Text",system-ui,sans-serif;color:#fff4ee;opacity:.28;transform:scale(.9);transform-origin:0 50%;transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),color .7s;overflow-wrap:anywhere}
+#words button.near{opacity:.55}#words button.on{opacity:1;transform:none;color:#ffe2a6}#words button:hover{filter:none;opacity:.8}
+#words button.gap{min-height:26px;padding:0}#words p{font-size:18px}
+.song #words{display:block}.song nav,.song main,.song footer{display:none}.song{overflow:hidden}
+.song #dock>button:not(#mini){display:flex;align-items:center;min-height:56px;background:#3d0d14}.song #mini[hidden]{display:none}
+.song #dock,.song canvas{transition:opacity .8s}.song.idle #dock{opacity:0}.song.idle #dock:focus-within{opacity:1}
+.song #tunes{top:auto;bottom:88px;right:auto;left:clamp(12px,2vw,28px)}.song #spot{bottom:88px;right:auto;left:clamp(12px,2vw,28px);max-height:calc(100vh - 110px)}
+#sheet{position:fixed;z-index:5;inset:0;margin:auto;width:min(560px,calc(100vw - 24px));height:max-content;max-height:calc(100vh - 24px);overflow-y:auto;background:#330b11;border-radius:12px;padding:20px;box-shadow:0 18px 70px #000c}
+#sheet[hidden]{display:none}#sheet h2{font-size:22px}#sheet p{font-size:15px;margin:8px 0 0;max-width:none}
+#paper{display:block;width:100%;height:min(38vh,300px);margin-top:12px;padding:12px;resize:vertical;font:16px/1.5 "Golos Text",system-ui,sans-serif;color:var(--ink);background:#4a1119;border:0;border-radius:6px}
+#sheet .row{margin-top:14px;gap:8px}#sheet button{padding:0 16px}
+#beat{position:fixed;z-index:5;left:50%;bottom:92px;translate:-50% 0;min-height:64px;box-shadow:0 10px 40px #000a;max-width:calc(100vw - 24px)}#beat[hidden]{display:none}
+@media(max-aspect-ratio:11/10){
+ #words{inset:46% 0 0;width:auto;padding:15vh 20px 34vh}.song #dock>button:not(#mini){min-height:46px;padding:0 13px;font-size:15px}
+ .busy section>:last-child{padding-bottom:88px}
+ .song #tunes,.song #spot{bottom:132px;max-height:calc(100vh - 150px)}#beat{bottom:140px}
+}
+</style>
+<div id="words" tabindex="0" role="region" aria-label="Lyrics"></div>
+<div id="dock"><button id="mute" type="button">Play music</button><button id="mini" aria-label="Now playing" hidden><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><span id="name"></span><span id="time"></span><i id="bar"></i></button>
+<button data-act="tunes">Music</button><button data-act="spot">Spotify</button><button data-act="sheet">Lyrics</button><button data-act="site">Back to site</button></div>
+<button class="main" id="beat" hidden></button>
+<div id="sheet" role="dialog" aria-label="Lyrics" hidden><h2>Lyrics</h2><p id="whose"></p>
+<textarea id="paper" aria-label="Song lines" placeholder="Paste the lines here, one per line. Timed LRC works too: [00:12.50] line"></textarea>
+<div class="row"><button class="main" id="keep">Save</button><button id="mark">Save and time to the music</button><button id="shut">Close</button></div>
+<p>Lyrics are stored only in this browser. While timing, press the button or Space at the start of each line.</p></div>
+<main>
+<section id="top"><h1>Happy New Year!</h1>
+<p>The lights are on and Santa is circling the tree in his sleigh. Tap anywhere to open the player with Mariah Carey.</p>
+<div class="row"><button class="main" data-act="song">Song mode</button><button id="wind">Stir up a blizzard</button><button id="play" aria-controls="tunes">Choose music</button><button id="green" aria-controls="spot" aria-expanded="false">Spotify</button></div></section>
+<section id="bloom" class="right"><h2>The sleigh is on its way</h2>
+<p>Four reindeer, a sack of presents and one night for the whole world. The lead reindeer has a red nose so nobody gets lost.</p><div class="row"><button id="again">Start again</button></div></section>
+<section id="petals"><h2>Snow all night long</h2>
+<p>Stir up a blizzard and watch the flakes sweep past the tree and the presents.</p>
+<div class="row"><button class="main" id="wind2">Another gust</button></div></section>
+<section id="bonsai" class="right"><h2>Oops, the elf fell off!</h2>
+<p>He leaned out too far and landed head first in the snow. No worries: he hops back into the sleigh every time.</p></section>
+<style>
+#wish{display:grid;gap:8px;margin-top:20px}#wish input,#wish textarea{width:100%;font:16px/1.4 "Golos Text",system-ui,sans-serif;color:var(--ink);background:#4a1119;border:0;border-radius:6px;padding:12px;pointer-events:auto}
+#wish textarea{height:92px;resize:vertical}#wishes [role=status]{min-height:1.6em;margin-top:8px}
+#wall{list-style:none;padding:0;margin-top:8px;max-height:30vh;overflow-y:auto;pointer-events:auto}
+#wall li{background:#330b11;border-radius:8px;padding:10px 14px;margin-top:8px;overflow-wrap:anywhere}#wall b{color:var(--pink)}#wall small{display:block;color:var(--dim)}
+</style>
+<section id="wishes"><h2>Leave a warm wish</h2>
+<form id="wish"><input id="to" maxlength="40" placeholder="Who is it for?" aria-label="Who is it for" required><textarea id="words-to" maxlength="200" placeholder="Your warm words" aria-label="Your warm words" required></textarea><input id="from" maxlength="40" placeholder="Your name (optional)" aria-label="Your name"><button class="main">Send wish</button></form>
+<p id="wish-note" role="status"></p>
+<ul id="wall" aria-label="Wishes"></ul></section>
+<style>
+#code{height:min(56vh,520px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;margin-top:20px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;-webkit-mask:linear-gradient(transparent,#000 18%);mask:linear-gradient(transparent,#000 18%)}
+#code div{flex:none;display:grid;grid-template-columns:4ch minmax(0,1fr);gap:1.5ch;white-space:pre-wrap;overflow-wrap:anywhere}
+#code i{font-style:normal;color:#8d6e74;text-align:right}
+#code .k{color:#ff8fa8}#code .n{color:#f2c879}#code .s{color:#a9cf8d}#code .c{color:#a98f93}
+#code div:last-child span:last-child::after{content:"";display:inline-block;width:.6em;height:1.1em;background:var(--ink);vertical-align:-.2em}
+footer{position:relative;z-index:1;background:#7a1520;padding:28px clamp(18px,5vw,72px);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+footer a{display:inline-flex;align-items:center;min-height:44px}footer span{align-self:center}
+@media(max-aspect-ratio:11/10){#code{height:34vh}}
+</style>
+<section id="source"><h2>The site types itself</h2>
+<p>This is its own source code: <span id="count"></span> points in space, with light and shadow and not a single library.</p>
+<div id="code" aria-hidden="true"></div></section>
+</main>
+<footer><span>New Year mosaic, 2027</span><a href="#top">Back up to the tree</a></footer>
+<script>
+(function (root) {
+  const RU = /^(?:на|по|за|вы|от|у|при|про|раз|рас|об|из|ис|до|пере|ни|о)?(?:ху[йяеию]|пизд|пезд|бля(?:$|д|т)|еб(?:а|у|и|л|н|о|ы|т|ет|$)|ёб|муд(?:ак|ач|ил|озв)|пид[оа]р|педик|гандон|гондон|манд(?:а$|у$|ой$|авош)|залуп|дроч|шлюх|шалав|сук(?:а|и|у|ой|ин|ины)?$|суч(?:ка|ара|онок)|мраз|ублюд|гнид|тварь|долбо|чмо|дебил|идиот|урод|сдохни|тупиц|тупой|тупая|ненавиж)|^(?:съеб|въеб|объеб|подъеб)/;
+  const EN = /^(?:(?:mother)?fuc?k|fck|(?:bull)?shit|bitch|cunt|asshole|dick(?:head)?s?$|cocks?(?:ucker)?$|puss(?:y|ies)$|whore|slut|nigg|fag(?:got)?s?$|retard|bastard|porn|rape[ds]?$|kys$|idiot|stupid|moron|ugly$|die$|kill|hate)/;
+  const KZ = /^(?:қотақ|котак|котакбас|сігей|сигей|сікт|сиктир|қаншық|каншык|жәлеп|жалеп|амыңд|амынды)/;
+  const LINK = /https?:|www\.|[a-zа-я0-9-]+\.(?:com|ru|kz|net|org|io|me|ly|xyz)(?![a-zа-я])|@\w{3,}|(?:\d[\s()+-]*){7,}/i;
+  const CYR = { a: 'а', b: 'в', c: 'с', e: 'е', h: 'н', k: 'к', m: 'м', o: 'о', p: 'р', t: 'т', x: 'х', y: 'у', u: 'и', n: 'п', '0': 'о', '3': 'з', '4': 'ч', '6': 'б' };
+  const LAT = { '@': 'a', '$': 's', '0': 'o', '1': 'i', '!': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', 'а': 'a', 'с': 'c', 'е': 'e', 'о': 'o', 'р': 'p', 'х': 'x', 'у': 'y', 'к': 'k' };
+  const swap = (word, map) => [...word].map(ch => map[ch] || ch).join('');
+  function words(text) {
+    const parts = text.toLowerCase().replace(/ё/g, 'е').replace(/[\u200b-\u200f\u00ad\ufeff]/g, '').split(/[^\p{L}\p{N}@$!]+/u).map(w => w.replace(/!+$/, '')).filter(Boolean);
+    const out = [...parts];
+    let run = '';
+    for (const p of [...parts, '  ']) { // буквы через пробел или точки склеиваются
+      if ([...p].length === 1) run += p;
+      else { if (run.length > 2) out.push(run); run = ''; }
+    }
+    return out;
+  }
+  function bad(text) {
+    return words(String(text)).some(word => [word, word.replace(/(.)\1+/gu, '$1')].some(w => {
+      const cyr = /[а-яәіңғүұқөһ]/.test(w) ? swap(w, CYR) : '';
+      return RU.test(cyr) || KZ.test(cyr) || KZ.test(w) || EN.test(swap(w, LAT));
+    }));
+  }
+  function check(wish) {
+    const clean = (v, max) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, max);
+    const to = clean(wish.to, 40), text = clean(wish.text, 200), from = clean(wish.from, 40);
+    if (!to || text.length < 3) return { error: 'Write who it is for and a few warm words.' };
+    const all = [to, text, from].join(' \n ');
+    if (LINK.test(all)) return { error: 'No links, handles or phone numbers, please.' };
+    if ([to, text, from].some(bad)) return { error: 'Only kind words here. Please rephrase your wish.' };
+    return { wish: { to, text, from } };
+  }
+  root.censor = { bad, check };
+})(typeof module === 'object' ? module.exports : self);
+</script>
+<script id="src">{
+
+const TAU = Math.PI * 2;
+let seed = 7;
+const rnd = (a = 1, b = 0) => {
+  seed = seed + 0x6D2B79F5 | 0;
+  let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return b + (a - b) * ((t ^ t >>> 14) >>> 0) / 4294967296;
+};
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const smooth = (a, b, x) => (x = clamp((x - a) / (b - a)), x * x * (3 - 2 * x));
+const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const norm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const basis = n => {
+  const u = norm(cross(Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], n));
+  return [u, cross(n, u)];
+};
+const grain = (x, y, z) => Math.sin(x * 0.9 + Math.sin(z * 0.7) * 2) * Math.sin(y * 0.8 + Math.sin(x * 0.5) * 2);
+
+
+const pos = [], nrm = [], col = [], groups = [], flowers = [];
+const group = (at, birth, time, pop = 0) => {
+  groups.push({ at, birth, time, pop, from: pos.length / 3, to: 0 });
+};
+const dot3 = (p, n, c) => {
+  pos.push(p[0], p[1], p[2]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]);
+  groups[groups.length - 1].to = pos.length / 3;
+};
+
+// ---- bricks: ball, tube, cone, box ----
+const RED = [200, 34, 48], WHITE = [244, 246, 252], SKIN = [244, 188, 152], BLACK = [34, 26, 32], GOLD = [255, 204, 90];
+const GREEN = [44, 142, 76], DEEPGREEN = [20, 88, 58], BROWN = [140, 90, 56], TAN = [196, 148, 100], SNOW = [222, 234, 252];
+function ball(c, rx, ry, rz, color) {
+  const n = Math.ceil(Math.max(rx, ry, rz) ** 2 * 34);
+  for (let i = 0; i < n; i++) {
+    const y = 1 - 2 * (i + 0.5) / n, q = Math.sqrt(1 - y * y), a = i * 2.39996, d = [Math.cos(a) * q, y, Math.sin(a) * q];
+    dot3([c[0] + d[0] * rx, c[1] + d[1] * ry, c[2] + d[2] * rz], d, color);
+  }
+}
+function tube(a, b, r0, r1, color) {
+  const d = add(b, a, -1), len = Math.hypot(...d), [u, v] = basis(norm(d)), steps = Math.ceil(len / 0.5);
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps, r = r0 + (r1 - r0) * t, around = Math.max(6, Math.ceil(TAU * r / 0.5));
+    for (let k = 0; k < around; k++) {
+      const w = TAU * k / around, n = [0, 1, 2].map(j => u[j] * Math.cos(w) + v[j] * Math.sin(w));
+      dot3([a[0] + d[0] * t + n[0] * r, a[1] + d[1] * t + n[1] * r, a[2] + d[2] * t + n[2] * r], n, color);
+    }
+  }
+}
+const chain = (path, r, color) => { for (let i = 1; i < path.length; i++) tube(path[i - 1], path[i], r, r, color); };
+function box(c, w, h, d, paint) {
+  for (let a = -w; a <= w; a += 0.55) for (let b = -h; b <= h; b += 0.55) for (const s of [-1, 1]) dot3([c[0] + a, c[1] + b, c[2] + s * d], [0, 0, s], paint(a, b));
+  for (let a = -d; a <= d; a += 0.55) for (let b = -h; b <= h; b += 0.55) for (const s of [-1, 1]) dot3([c[0] + s * w, c[1] + b, c[2] + a], [s, 0, 0], paint(a, b));
+  for (let a = -w; a <= w; a += 0.55) for (let b = -d; b <= d; b += 0.55) dot3([c[0] + a, c[1] + h, c[2] + b], [0, 1, 0], paint(a, b));
+}
+
+const part = (at, birth, extra, build) => { group(at, birth, 0.9, 1); Object.assign(groups[groups.length - 1], extra); build(); };
+const O = [0, 0, 0];
+
+
+part([0, 0, 0], 0, {}, () => {
+  for (let x = -62; x <= 62; x += 0.6) for (let z = -46; z <= 46; z += 0.6) {
+    const q = (x / 62) ** 2 + (z / 46) ** 2;
+    if (q > 1) continue;
+    const g = grain(x * 0.3, z * 0.3, x * 0.2);
+    dot3([x, 13 * (1 - q) + g, z], norm([x * 0.006, 1, z * 0.01 + g * 0.15]), mix([150, 176, 224], SNOW, clamp(1 - q + 0.35 + g * 0.2)));
+  }
+});
+
+
+part([0, 10, 0], 0.4, {}, () => tube(O, [0, 18, 0], 6, 5, BROWN));
+[[24, 38, 34], [46, 31, 32], [68, 24, 30], [89, 17, 27]].forEach(([y, R, H], tier) => {
+  part([0, y, 0], 0.8 + tier * 0.45, {}, () => {
+    for (let h = 0; h <= H; h += 0.5) {
+      const r = R * (1 - h / H), around = Math.max(6, Math.ceil(TAU * r / 0.55));
+      for (let k = 0; k < around; k++) {
+        const a = TAU * k / around, jag = 1 + 0.09 * Math.sin(a * 13 + tier) * (1 - h / H), snow = h < 1.6 && Math.sin(a * 7 + tier * 2) > 0.1;
+        dot3([Math.cos(a) * r * jag, h - (jag - 1) * 26, Math.sin(a) * r * jag], norm([Math.cos(a), R / H, Math.sin(a)]),
+          snow ? SNOW : mix(DEEPGREEN, GREEN, clamp(0.5 + grain(a * 9, h, r))));
+      }
+    }
+  });
+  for (let k = 0; k < 7 - tier; k++) {
+    const a = TAU * k / (7 - tier) + tier * 0.9, h = H * 0.2, r = R * 0.83;
+    part([Math.cos(a) * r, y + h, Math.sin(a) * r], 2.6 + rnd(1.2), {}, () => ball(O, 4.2, 4.2, 4.2, [RED, GOLD, [90, 170, 235], WHITE][(k + tier) % 4]));
+  }
+  for (let k = 0; k < 14 - tier * 2; k++) {
+    const a = TAU * k / (14 - tier * 2) + tier, h = H * (0.32 + 0.14 * Math.sin(k)), r = R * (1 - h / H) + 1.5;
+    part([Math.cos(a) * r, y + h, Math.sin(a) * r], 3, { blink: (k + tier) % 3 }, () => ball(O, 2.1, 2.1, 2.1, [[255, 230, 130], [255, 110, 120], [130, 220, 255]][(k + tier) % 3]));
+  }
+});
+part([0, 122, 0], 3.2, {}, () => {
+  for (let x = -10; x <= 10; x += 0.5) for (let y = -10; y <= 10; y += 0.5) {
+    const a = Math.atan2(y, x), r = Math.hypot(x, y), tip = Math.abs(((a - Math.PI / 2) / (TAU / 5) % 1 + 1) % 1 - 0.5) * 2;
+    if (r < 4 + 6 * tip ** 1.6) for (const z of [-1.2, 1.2]) dot3([x, y, z], [0, 0, z > 0 ? 1 : -1], mix(GOLD, WHITE, clamp(1 - r / 6)));
+  }
+});
+
+
+[[-42, 16, 16, 7, RED, GOLD], [-27, 15, 28, 5, [60, 110, 200], WHITE], [22, 16, 32, 6, GREEN, RED], [40, 14, -16, 6, GOLD, RED]].forEach(([x, y, z, k, c, ribbon]) =>
+  part([x, y, z], 1.4 + rnd(1), {}, () => {
+    box(O, k, k, k, (a, b) => Math.abs(a) < 1.2 || Math.abs(b) < 1.2 ? ribbon : c);
+    ball([-2.4, k + 1.5, 0], 2.6, 1.6, 1.6, ribbon); ball([2.4, k + 1.5, 0], 2.6, 1.6, 1.6, ribbon);
+  }));
+
+
+const E = [45, 13, 24];
+part(E, 2, { elf: true }, () => {
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 5; i++) tube([s * 3.5, 2 + i * 2.2, 0], [s * 3.5, 4.2 + i * 2.2, 0], 2, 2, i % 2 ? WHITE : RED);
+    ball([s * 4, 1.6, 1.8], 3, 1.8, 4, DEEPGREEN);
+  }
+  tube([0, 12, 0], [0, 27, 0], 8, 4.5, GREEN); tube([0, 16.5, 0], [0, 18.5, 0], 7.4, 7, BLACK); ball([0, 17.5, 7.4], 2, 1.8, 1, GOLD);
+  tube([-4.5, 25, 0], [-10, 17, 3], 2.2, 2, GREEN); ball([-10.5, 16, 3], 2.3, 2.3, 2.3, SKIN);
+  ball([0, 34, 0], 7.5, 7.5, 7.5, SKIN);
+  for (const s of [-1, 1]) { tube([s * 7, 34, 0], [s * 13, 39, 0], 2.4, 0.4, SKIN); ball([s * 2.8, 35, 7], 1.1, 1.3, 0.8, BLACK); ball([s * 4.6, 32, 6], 1.5, 1.2, 0.8, [236, 128, 128]); }
+  tube([-2, 30.5, 7.2], [2, 30.5, 7.2], 0.6, 0.6, RED);
+  tube([0, 39, 0], [0, 43, 0], 8.4, 6.4, RED); tube([0, 43, 0], [4, 52, 0], 6.4, 2.6, GREEN); tube([4, 52, 0], [11, 52, 0], 2.6, 0.8, GREEN); ball([12, 50.5, 0], 2.2, 2.2, 2.2, GOLD);
+});
+part(add(E, [4.5, 25, 1]), 2.2, { wave: 1, elf: true }, () => { tube(O, [8, 8, 2], 2.2, 2, GREEN); ball([9, 9.5, 2], 2.6, 2.6, 2.6, SKIN); });
+
+
+const FLY = [0, 158, 66];
+const ride = (at, birth, bob, build) => part(add(FLY, at), birth, { orbit: true, bob }, build);
+ride(O, 1.8, 0, () => {
+  for (const z of [-9, 9]) {
+    chain([[-36, -5, z], [-32, -10, z], [0, -10, z], [7, -8, z], [11, -3, z], [8, 0, z], [6, -2, z]], 1.3, GOLD);
+    chain([[-26, -10, z], [-24, -3, z]], 0.9, GOLD); chain([[-8, -10, z], [-8, -3, z]], 0.9, GOLD);
+    for (let x = -30; x <= 0; x += 0.55) for (let y = -4; y <= 4 + 9 * smooth(-16, -30, x) + 3 * smooth(-8, 0, x); y += 0.55)
+      dot3([x, y, z], [0, 0.1, z > 0 ? 1 : -1], y > 2.6 + 9 * smooth(-16, -30, x) + 3 * smooth(-8, 0, x) ? GOLD : RED);
+  }
+  box([-15, -4, 0], 15, 0.6, 9, () => DEEPGREEN);
+  for (let y = -4; y <= 13; y += 0.55) for (let z = -9; z <= 9; z += 0.55) dot3([-30 - (y > 4 ? (y - 4) * 0.3 : 0), y, z], [-1, 0, 0], RED);
+  for (let y = -4; y <= 7; y += 0.55) for (let z = -9; z <= 9; z += 0.55) dot3([0, y, z], [1, 0, 0], y > 5.6 ? GOLD : RED);
+});
+ride(O, 2.4, 0, () => {
+  ball([-14, 7, 0], 8, 10, 8, RED); tube([-14, 4, 0], [-14, 6, 0], 8.3, 8.3, BLACK); ball([-6, 5, 0], 1.2, 2, 2.2, GOLD);
+  ball([-13, 21, 0], 5.6, 5.6, 5.6, SKIN); ball([-9.5, 17, 0], 4.2, 5.4, 5, WHITE); ball([-7.6, 20.4, 0], 1.4, 1.2, 3.4, WHITE); ball([-7.3, 22, 0], 1.3, 1.3, 1.3, [232, 120, 110]);
+  for (const s of [-1, 1]) { ball([-8.2, 23.4, s * 2.4], 0.9, 1, 0.9, BLACK); tube([-13, 12, s * 7], [-3, 7, s * 6], 2.6, 2.2, RED); ball([-2, 6.5, s * 6], 2.4, 2.4, 2.4, BLACK); }
+  tube([-13, 25, 0], [-13, 27, 0], 6.2, 6, WHITE); tube([-13, 27, 0], [-18, 34, 0], 5.2, 2.2, RED); tube([-18, 34, 0], [-23, 32, 0], 2.2, 0.8, RED); ball([-24, 31, 0], 2.4, 2.4, 2.4, WHITE);
+  ball([-25, 8, 0], 7, 9, 7.5, TAN); ball([-25, 18, 0], 2.8, 2.4, 2.8, TAN); tube([-25, 16, 0], [-25, 17, 0], 3.4, 3.4, RED);
+});
+[[20, -7, 0], [20, 7, 0], [42, -7, 1], [42, 7, 1]].forEach(([x, z, lead], i) => {
+  const bob = i * 1.6, deer = [x, -1, z];
+  ride(deer, 2.8 + i * 0.2, bob, () => {
+    ball(O, 8, 4.8, 4.2, BROWN); ball([-5, -0.5, 0], 3.4, 3.8, 3.8, TAN); tube([5, 2, 0], [10, 10, 0], 3, 2.2, BROWN);
+    ball([12, 11.5, 0], 4, 3, 3, BROWN); tube([13, 11, 0], [17, 9.5, 0], 2.2, 1.6, TAN);
+    ball([18, 9.6, 0], 1.6, 1.6, 1.6, lead && i === 3 ? [255, 50, 60] : BLACK);
+    for (const s of [-1, 1]) {
+      ball([13.5, 13, s * 2.6], 0.8, 0.9, 0.8, BLACK); tube([9, 13, s * 2], [6, 15, s * 4], 1.3, 0.4, BROWN);
+      chain([[11, 14, s * 1.6], [9, 19, s * 3.4], [11, 23, s * 4.4]], 0.7, GOLD); chain([[9, 19, s * 3.4], [5, 21, s * 4.2]], 0.6, GOLD);
+    }
+    tube([-7.5, 2, 0], [-10.5, 4.5, 0], 1.5, 0.8, WHITE);
+  });
+  [[5, -2.6, 0], [5, 2.6, 1.3], [-5, -2.6, 3.1], [-5, 2.6, 4.4]].forEach(([lx, lz, phase]) =>
+    ride(add(deer, [lx, -3, lz]), 3 + i * 0.2, bob, () => {
+      groups[groups.length - 1].gallop = phase + i;
+      tube(O, [0, -6, 0], 1.5, 1, BROWN); tube([0, -6, 0], [lx > 0 ? -2 : -3, -10, 0], 1, 0.9, BROWN); ball([lx > 0 ? -2 : -3, -10.5, 0], 1.3, 1, 1.3, BLACK);
+    }));
+});
+ride(O, 3.4, 0, () => { for (const z of [-7, 7]) chain([[-2, 4, z * 0.8], [12, -2, z], [26, -1, z], [48, -1, z]], 0.45, GOLD); });
+
+
+const COUNT = pos.length / 3, PETALS = 230, SPARKS = 2000;
+const P = new Float32Array(pos), N = new Float32Array(COUNT * 3 + (PETALS + SPARKS) * 3), C = new Float32Array(COUNT * 3 + (PETALS + SPARKS) * 3);
+N.set(nrm); C.set(col);
+const SUN = norm([-0.55, 0.72, 0.62]), [SU, SV] = basis(SUN), MAP = 220;
+const depth = new Float32Array(MAP * MAP).fill(-1e9), where = new Int32Array(COUNT), deep = new Float32Array(COUNT);
+for (const g of groups) for (let i = g.from; i < g.to; i++) {
+  const p = [g.at[0] + P[i * 3], g.at[1] + P[i * 3 + 1] - 90, g.at[2] + P[i * 3 + 2]];
+  const on = a => p[0] * a[0] + p[1] * a[1] + p[2] * a[2];
+  where[i] = clamp(Math.round(on(SU) + 110), 1, MAP - 2) + MAP * clamp(Math.round(on(SV) + 110), 1, MAP - 2);
+  deep[i] = on(SUN);
+  if (deep[i] > depth[where[i]]) depth[where[i]] = deep[i];
+}
+for (let i = 0; i < COUNT; i++) {
+  let lit = 0;
+  for (const o of [0, 1, -1, MAP, -MAP]) lit += depth[where[i] + o] - deep[i] < 4.5 ? 0.2 : 0;
+  const k = 0.5 + 0.5 * lit;
+  C[i * 3] *= k + (1 - k) * 0.45; C[i * 3 + 1] *= k * (0.8 + 0.2 * lit); C[i * 3 + 2] *= k + (1 - k) * 0.2;
+}
+
+
+const fresh = (f, top) => { f.p = [rnd(130, -130), top ? rnd(215, 185) : rnd(200, -5), rnd(90, -90)]; };
+const petals = Array.from({ length: PETALS }, (_, i) => {
+  C.set(mix([190, 212, 255], [255, 255, 255], rnd()), (COUNT + i) * 3);
+  const f = { p: null, a: rnd(TAU), s: rnd(1.3, 0.6) };
+  fresh(f); return f;
+});
+let clock = 0, gust = 0, yaw = 0, drag = 0, glide = 0, pitch = 0.17;
+function fly(dt) {
+  for (const f of petals) {
+    f.a += dt * (1 + f.s);
+    f.p[0] += dt * (gust * 90 + 7 * Math.sin(f.a * 0.7 + f.s * 9));
+    f.p[1] -= dt * (17 * f.s - gust * 6);
+    f.p[2] += dt * 5 * Math.cos(f.a * 0.5);
+    if (f.p[1] < -8) fresh(f, true);
+    if (f.p[0] > 140) f.p[0] -= 270;
+  }
+}
+
+
+const $ = id => document.getElementById(id), view = $('view'), ctx = view.getContext('2d');
+const small = document.createElement('canvas'), sctx = small.getContext('2d');
+const haze = document.createElement('canvas'), hctx = haze.getContext('2d');
+let tall = false, BW = 1, cam = [0, 0, 1, 0];
+let W = 1, H = 1, S = 1, px = 4, zbuf, ibuf, image, back, tiles;
+function resize() {
+  const box = view.getBoundingClientRect(), dpr = Math.min(3, devicePixelRatio || 1);
+  if (!box.width || !box.height) return;
+  view.width = box.width * dpr; view.height = box.height * dpr;
+  tall = box.width / box.height < 1.1;
+  const room = view.height * (tall ? 0.66 : 0.95);
+  px = Math.max(3, Math.round(Math.min(view.width / 196, room / 222)));
+  W = Math.ceil(view.width / px); H = Math.ceil(view.height / px);
+  S = Math.min(view.width / px / 196, room / px / 222);
+  small.width = W; small.height = H; haze.width = W >> 2 || 1; haze.height = H >> 2 || 1;
+  zbuf = new Float32Array(W * H); ibuf = new Int32Array(W * H);
+  image = sctx.createImageData(W, H);
+ 
+  BW = W * 2; back = new Float32Array(BW * H * 4);
+  for (let y = 0, i = 0; y < H * 2; y++) for (let x = 0; x < BW; x++, i += 2) {
+    const X = (x - W) / S, Y = (H - y) / S + 92, r = Math.hypot(X, Y - 112);
+    back[i] = smooth(80, 78.5, r) * (0.62 + 0.38 * smooth(20, 190, Y)) * (0.94 + 0.06 * Math.sin(Y * 0.9));
+    back[i + 1] = Math.exp(-((r / 105) ** 2)) + 0.5 * Math.exp(-((X / 95) ** 2) - ((Y + 8) / 20) ** 2);
+  }
+ 
+  const t = document.createElement('canvas'); t.width = t.height = px;
+  const c = t.getContext('2d'), e = Math.max(1, Math.round(px * 0.16));
+  c.fillStyle = 'rgba(255,255,255,.42)'; c.fillRect(0, 0, px - e, e); c.fillRect(0, e, e, px - e * 2);
+  c.fillStyle = 'rgba(0,0,0,.72)'; c.fillRect(px - e, 0, e, px); c.fillRect(0, px - e, px - e, e);
+  tiles = ctx.createPattern(t, 'repeat');
+}
+const FAR = 520, MID = 92;
+const SPEED = 0.75, lift = t => Math.sin(t * 1.5) * 13;
+const FIRE = [[255, 214, 100], [255, 255, 255], [120, 255, 170], [120, 200, 255], [255, 130, 200]];
+let bursts = [], boomAt = 2.5;
+const boom = () => { bursts.push({ t: clock, x: rnd(110, -110), y: rnd(185, 115), z: rnd(-20, -70), color: FIRE[Math.floor(rnd(FIRE.length))] }); if (bursts.length > 5) bursts.shift(); };
+const LAND = [46, 12, 26], CYCLE = 15, FIRST_FALL = 5, SIZE = 0.65;
+const ease = s => s * s * (3 - 2 * s), lerp = (a, b, s) => a + (b - a) * s;
+function seat(t) { // место эльфа в санях в момент t
+  const co = Math.cos(t * SPEED), so = Math.sin(t * SPEED), x = -27, z = 66;
+  return [x * co + z * so, 176 + lift(t), z * co - x * so];
+}
+function elfPose() {
+  const u = clock < FIRST_FALL ? 0 : (clock - FIRST_FALL) % CYCLE, start = clock - u;
+  const ride = () => { const p = seat(clock); return { x: p[0], y: p[1], z: p[2], a: 0.12 * Math.sin(clock * 5) }; };
+  if (clock < FIRST_FALL || u >= 14) return ride();
+  if (u < 1.8) { // летит кувырком
+    const s = u / 1.8, p = seat(start);
+    return { x: lerp(p[0], LAND[0], s), y: lerp(p[1], LAND[1], s * s), z: lerp(p[2], LAND[2], s), a: s * Math.PI * 5 };
+  }
+  if (u < 5.5) return { x: LAND[0], y: LAND[1], z: LAND[2], a: Math.PI + 0.22 * Math.sin(clock * 11) * Math.max(0, 1 - (u - 1.8) / 3) }; // торчит из снега
+  if (u < 6.5) { const s = u - 5.5; return { x: LAND[0], y: lerp(LAND[1], 25, ease(s)) + Math.sin(s * Math.PI) * 22, z: LAND[2], a: Math.PI * (1 + ease(s)) }; }
+  if (u < 11) return { x: LAND[0], y: 25, z: LAND[2], a: 0.08 * Math.sin(clock * 4) };
+  const s = ease((u - 11) / 3), p = seat(clock); // запрыгивает обратно
+  return { x: lerp(LAND[0], p[0], s), y: lerp(25, p[1], s) + Math.sin(s * Math.PI) * 26, z: lerp(LAND[2], p[2], s), a: -s * Math.PI * 2 };
+}
+function sparks(plot) {
+  let id = COUNT + PETALS;
+  const spark = (x, y, z, c, big) => {
+    C.set(c, id * 3); N.set([0, 1, 0], id * 3);
+    plot(x, y, z, id); if (big) { plot(x + 1.2, y, z, id); plot(x, y + 1.2, z, id); }
+    id++;
+  };
+  if (clock > 3) for (let i = 0; i < 320; i++) {
+    const age = i / 320 * 2.4, t = clock - age, co = Math.cos(t * SPEED), so = Math.sin(t * SPEED);
+    const wave = i * 2.39996 + clock * 6, wide = age * 5;
+    const x = -34 + Math.cos(wave) * wide, z = 66 + Math.sin(wave) * wide, y = 150 + lift(t) - age * 5 + Math.sin(wave * 1.7) * wide;
+    if (age < 1.2 || (i + Math.floor(clock * 14)) % 3) spark(x * co + z * so, y, z * co - x * so, age < 0.35 ? FIRE[1] : age < 1.4 ? FIRE[0] : [255, 130, 80], age < 0.6);
+  }
+  // снег взлетает там, где упал эльф
+  const hit = clock < FIRST_FALL ? -1 : (clock - FIRST_FALL) % CYCLE - 1.8;
+  if (hit > 0 && hit < 1.3) for (let i = 0; i < 160; i++) {
+    const a = i * 2.39996, far = (10 + i % 23) * hit * 1.3, up = (30 + i % 31) * hit - 40 * hit * hit;
+    spark(LAND[0] + Math.cos(a) * far, Math.max(1, LAND[1] + up), LAND[2] + Math.sin(a) * far * 0.6, FIRE[1], i % 2 === 0);
+  }
+  // искры спиралью вокруг ёлки
+  if (clock > 3) for (let i = 0; i < 480; i++) {
+    const h = (i / 480 + clock * 0.05) % 1, a = i % 3 * TAU / 3 + h * 17 - clock * 1.1, r = 46 * (1 - h) + 8 + Math.sin(i * 7) * 2.5;
+    const twinkle = (i + Math.floor(clock * 9)) % 7;
+    spark(Math.cos(a) * r, 16 + h * 112 + Math.sin(i * 3) * 3, Math.sin(a) * r, twinkle ? FIRE[i % 3 ? 0 : 1] : FIRE[4], i % 4 === 0);
+  }
+  if (clock < boomAt - 8) { bursts = []; boomAt = 2.5; }
+  if (clock >= boomAt) { boom(); boomAt = clock + rnd(1.5, 0.7); }
+  for (const b of bursts) {
+    const age = clock - b.t;
+    if (age < 0 || age > 1.6) continue;
+    const r = 34 * (1 - Math.exp(-age * 3.2)), fall = 11 * age * age;
+    for (let i = 0; i < 150; i++) {
+      const v = 1 - 2 * (i + 0.5) / 150, q = Math.sqrt(1 - v * v), a = i * 2.39996, far = r * (i % 3 ? 1 : 0.6);
+      if (age < 1 || (i + Math.floor(clock * 20)) % 2) spark(b.x + Math.cos(a) * q * far, b.y + v * far - fall, b.z + Math.sin(a) * q * far, i % 3 ? b.color : FIRE[1], age < 0.7);
+    }
+  }
+}
+function draw() {
+  zbuf.fill(-1e9); ibuf.fill(-1);
+  const [shiftX, shiftY, zoom, orbit] = cam, midX = W / 2 + shiftX * W, midY = H / 2 + shiftY * H;
+  const turn = yaw + drag + orbit, cy = Math.cos(turn), sy = Math.sin(turn), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const plot = (x, y, z, id) => {
+    y -= MID;
+    const X = x * cy + z * sy, q = z * cy - x * sy, Y = y * cp - q * sp, Z = y * sp + q * cp;
+    const k = S * zoom * FAR / (FAR - Z), i = (midX + X * k) | 0, j = (midY - Y * k) | 0;
+    if (i < 0 || j < 0 || i >= W || j >= H) return;
+    const c = j * W + i;
+    if (Z > zbuf[c]) { zbuf[c] = Z; ibuf[c] = id; }
+  };
+  const elf = elfPose(), ec = Math.cos(elf.a), es = Math.sin(elf.a);
+  for (const g of groups) {
+    let k = (clock - g.birth) / g.time;
+    if (k <= 0 || g.blink !== undefined && (Math.floor(clock * 2.2) + g.blink) % 3 === 0) continue;
+    k = Math.min(1, k);
+    k = g.pop ? 1 + 2.4 * (k - 1) ** 3 + 1.4 * (k - 1) ** 2 : 1 - (1 - k) ** 3;
+    let [ax, ay, az] = g.at;
+    if (g.bob !== undefined) ay += Math.sin(clock * 3.4 + g.bob) * 1.8 + lift(clock);
+    const swing = g.gallop !== undefined ? Math.sin(clock * 9 + g.gallop) * 0.65 : g.wave ? Math.sin(clock * 6) * 0.45 : 0;
+    const cs = Math.cos(swing), ss = Math.sin(swing);
+    const spin = g.orbit ? clock * SPEED : 0, co = Math.cos(spin), so = Math.sin(spin);
+    for (let i = g.from, j = i * 3; i < g.to; i++, j += 3) {
+      const lx = (P[j] * cs - P[j + 1] * ss) * k, ly = (P[j] * ss + P[j + 1] * cs) * k, lz = P[j + 2] * k;
+      if (g.elf) {
+        const qx = (ax - E[0] + lx) * SIZE, qy = (ay - E[1] + ly - 28) * SIZE;
+        plot(elf.x + qx * ec - qy * es, elf.y + qx * es + qy * ec, elf.z + (az - E[2] + lz) * SIZE, i);
+        continue;
+      }
+      let x = ax + lx, z = az + lz;
+      if (g.orbit) {
+        [x, z] = [x * co + z * so, z * co - x * so];
+        N[j] = nrm[j] * co + nrm[j + 2] * so; N[j + 2] = nrm[j + 2] * co - nrm[j] * so;
+      }
+      plot(x, ay + ly, z, i);
+    }
+  }
+  petals.forEach((f, n) => {
+    const id = COUNT + n;
+    N.set([0, 1, 0], id * 3);
+    for (let a = -1; a <= 1; a += 1) for (let b = -1; b <= 1; b += 1)
+      if (!a || !b || f.s > 1.05) plot(f.p[0] + a * f.s, f.p[1] + b * f.s, f.p[2], id);
+  });
+ 
+  sparks(plot);
+  const lz = SUN[2], lx = SUN[0] * cy - lz * sy, lk = SUN[0] * sy + lz * cy, ly = SUN[1];
+  const rise = smooth(1.2, 5, clock), out = image.data;
+  const slide = Math.round(W - midX) + BW * Math.round(H - midY);
+  for (let c = 0, o = 0; c < ibuf.length; c++, o += 4) {
+    const id = ibuf[c];
+    let r, g, b;
+    if (id < 0) {
+      const at = (slide + c % W + BW * ((c / W) | 0)) * 2;
+      const disc = back[at] * rise, glow = back[at + 1] * (0.35 + 0.65 * rise);
+      r = 26 + glow * 46 + disc * 128; g = 5 + glow * 7 + disc * 10; b = 8 + glow * 11 + disc * 20;
+      const x = c % W, y = (c / W) | 0, sky = 1 - y / (H * 0.7);
+      if (sky > 0) { // северное сияние
+        const bend = Math.sin(x * 0.045 + clock * 0.7) * 0.09 + Math.sin(x * 0.017 - clock * 0.4) * 0.12;
+        const ray = 0.65 + 0.35 * Math.sin(x * 0.31 + clock * 2 + Math.sin(x * 0.07));
+        const gold = Math.max(0, 1 - Math.abs(y / H - 0.2 - bend) * 9) * ray * rise;
+        const green = Math.max(0, 1 - Math.abs(y / H - 0.34 + bend) * 11) * ray * rise;
+        r += gold * 75 + green * 6; g += gold * 46 + green * 70; b += gold * 8 + green * 44;
+      }
+      const star = (Math.imul(c, 2654435761) >>> 0) % 263;
+      if (!star) { const tw = Math.max(0, Math.sin(clock * 3 + c)) * 150; r += tw; g += tw * 0.9; b += tw * 0.7; }
+    } else {
+      const j = id * 3, d = N[j] * lx + N[j + 1] * ly + N[j + 2] * lk;
+      let k = id >= COUNT + PETALS ? 1.15 : id >= COUNT ? 0.62 + 0.4 * Math.abs(d) : 0.4 + 0.7 * Math.max(0, d * 0.8 + 0.2);
+     
+      const z = zbuf[c], x = c % W;
+      const near = Math.max(x ? zbuf[c - 1] : -1e9, x < W - 1 ? zbuf[c + 1] : -1e9, c >= W ? zbuf[c - W] : -1e9, c + W < zbuf.length ? zbuf[c + W] : -1e9) - z;
+      if (near > 1.6) k *= 1 - 0.58 * smooth(1.6, 6, near);
+      k *= 0.96 + 0.08 * ((c * 7919 % 13) / 12);
+      r = C[j] * k; g = C[j + 1] * k; b = C[j + 2] * k;
+    }
+    out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = 255;
+  }
+  sctx.putImageData(image, 0, 0);
+  hctx.drawImage(small, 0, 0, haze.width, haze.height);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(small, 0, 0, W * px, H * px);
+  ctx.globalCompositeOperation = 'overlay';
+  ctx.fillStyle = tiles; ctx.fillRect(0, 0, view.width, view.height);
+  ctx.imageSmoothingEnabled = true; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.16;
+  ctx.drawImage(haze, 0, 0, W * px, H * px);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+}
+
+
+const lines = $('src').textContent.split('\n'), START = lines.findIndex(l => l.includes('bricks'));
+const TOKEN = /(\/\/.*)|('[^']*')|\b(const|let|for|of|if|else|return|function|new|continue)\b|(\b\d[\w.]*)/g;
+let row = START, typed = 0;
+function paint(el, text) {
+  el.textContent = '';
+  let at = 0;
+  for (const m of text.matchAll(TOKEN)) {
+    el.append(text.slice(at, m.index));
+    const s = document.createElement('b');
+    s.style.fontWeight = 400; s.className = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : 'n'; s.textContent = m[0];
+    el.append(s); at = m.index + m[0].length;
+  }
+  el.append(text.slice(at));
+}
+function newLine() {
+  const d = document.createElement('div'), n = document.createElement('i'), s = document.createElement('span');
+  n.textContent = row + 1; d.append(n, s); $('code').append(d);
+  if ($('code').children.length > 70) $('code').firstChild.remove();
+}
+function type(chars) {
+  while (chars > 0) {
+    const text = lines[row], take = Math.min(chars, text.length - typed);
+    typed += take; chars -= take + 1;
+    paint($('code').lastChild.lastChild, text.slice(0, typed));
+    if (typed >= text.length) { row = (row + 1) % lines.length; typed = 0; newLine(); }
+  }
+}
+
+
+const WIDE = [[0.2, 0, 1, 0], [-0.2, 0.1, 1.2, 1.1], [0.2, 0.02, 1, 2.6], [-0.2, 0.02, 1.06, 5.6], [0.22, 0, 1, 5.9], [0.22, 0, 1, 6.28]];
+const TALL = [[0, -0.14, 1, 0], [0, -0.1, 1.15, 1.1], [0, -0.14, 1, 2.6], [0, -0.13, 1, 5.6], [0, -0.16, 0.95, 5.9], [0, -0.18, 0.9, 6.28]];
+let scene = 0, glideY = innerHeight / 2;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function aim(ease) {
+  if (document.body.classList.contains('song')) {
+    const goal = tall ? [0, -0.2, 0.92, clock * 0.05] : [-0.22, 0, 1, clock * 0.05];
+    cam = mix(cam, goal, ease); return;
+  }
+  const parts = document.querySelectorAll('section'), mark = scrollY + innerHeight / 2;
+  let q = 0;
+  parts.forEach((e, i) => { q = Math.max(q, i - 0.5 + Math.min(1, (mark - e.offsetTop) / e.offsetHeight)); });
+  q = clamp(q, 0, parts.length - 1);
+  const keys = tall ? TALL : WIDE, i = Math.min(keys.length - 2, Math.floor(q));
+  const goal = mix(keys[i], keys[i + 1], smooth(0, 1, q - i));
+  cam = mix(cam, goal, ease);
+ 
+  glideY += (mark - glideY) * (still ? 1 : ease ** 0.6);
+  if (!still) parts.forEach(e => {
+    const half = innerHeight / 2, mid = clamp(glideY, e.offsetTop + half, Math.max(e.offsetTop + half, e.offsetTop + e.offsetHeight - half));
+    const d = (mid - glideY) / innerHeight, a = Math.abs(d);
+    [...e.children].forEach((c, i) => {
+      c.style.opacity = 1 - smooth(0.16, 0.62, a + i * 0.03);
+      c.style.transform = a < 0.002 ? '' : 'translateY(' + (d * (70 + i * 50)).toFixed(1) + 'px)';
+    });
+  });
+  if (Math.round(q) !== scene) { scene = Math.round(q); if (scene === 2 && !still) blow(); }
+}
+
+
+
+const MOODS = [
+  {"name":"Jingle Bells","bpm":120,"tone":4000,"bar":8,"scale":[0,4,7,9,12],"chords":[[0,7,12,16],[0,7,12,16],[0,7,12,16],[-7,5,9,12],[-7,5,9,12],[-5,7,11,14],[-5,7,11,14],[0,7,12,16],[0,7,12,16],[0,7,12,16],[0,7,12,16],[-7,5,9,12],[-7,5,9,12],[0,7,12,16],[-5,7,11,14],[0,7,12,16],[0,7,12,16],[0,7,12,16],[0,7,12,16],[0,7,12,16],[-7,5,9,12],[0,7,12,16],[2,6,9,12],[-5,7,11,14],[0,7,12,16],[0,7,12,16],[0,7,12,16],[0,7,12,16],[-7,5,9,12],[0,7,12,16],[-5,7,11,14],[0,7,12,16]],"tune":[[-5,2],[4,2],[2,2],[0,2],[-5,6],[-5,1],[-5,1],[-5,2],[4,2],[2,2],[0,2],[-3,8],[-3,2],[5,2],[4,2],[2,2],[-1,8],[7,2],[7,2],[5,2],[2,2],[4,8],[-5,2],[4,2],[2,2],[0,2],[-5,8],[-5,2],[4,2],[2,2],[0,2],[-3,6],[-3,2],[-3,2],[5,2],[4,2],[2,2],[7,2],[7,2],[7,2],[7,2],[9,2],[7,2],[5,2],[2,2],[0,8],[4,2],[4,2],[4,4],[4,2],[4,2],[4,4],[4,2],[7,2],[0,3],[2,1],[4,8],[5,2],[5,2],[5,3],[5,1],[5,2],[4,2],[4,2],[4,1],[4,1],[4,2],[2,2],[2,2],[4,2],[2,4],[7,4],[4,2],[4,2],[4,4],[4,2],[4,2],[4,4],[4,2],[7,2],[0,3],[2,1],[4,8],[5,2],[5,2],[5,3],[5,1],[5,2],[4,2],[4,2],[4,1],[4,1],[7,2],[7,2],[5,2],[2,2],[0,8]]},
+  {"name":"Silent Night","bpm":80,"tone":2600,"bar":6,"scale":[0,4,7,12,16],"chords":[[0,7,12,16],[0,7,12,16],[0,7,12,16],[0,7,12,16],[-5,7,11,14],[-5,7,11,14],[0,7,12,16],[0,7,12,16],[-7,5,9,12],[-7,5,9,12],[0,7,12,16],[0,7,12,16],[-7,5,9,12],[-7,5,9,12],[0,7,12,16],[0,7,12,16],[-5,7,11,14],[-5,7,11,14],[0,7,12,16],[0,7,12,16],[0,7,12,16],[-5,7,11,14],[0,7,12,16],[0,7,12,16]],"tune":[[7,3],[9,1],[7,2],[4,6],[7,3],[9,1],[7,2],[4,6],[14,4],[14,2],[11,6],[12,4],[12,2],[7,6],[9,4],[9,2],[12,3],[11,1],[9,2],[7,3],[9,1],[7,2],[4,6],[9,4],[9,2],[12,3],[11,1],[9,2],[7,3],[9,1],[7,2],[4,6],[14,4],[14,2],[17,3],[14,1],[11,2],[12,6],[16,6],[12,2],[7,2],[4,2],[7,3],[5,1],[2,2],[0,12]]},
+  {"name":"We Wish You a Merry Christmas","bpm":130,"tone":3600,"bar":6,"scale":[0,4,7,12,16],"chords":[[0,7,12,16],[-7,5,9,12],[2,6,9,12],[-5,7,11,14],[0,7,12,16],[-7,5,9,12],[-5,7,11,14],[0,7,12,16]],"tune":[[0,2],[0,1],[2,1],[0,1],[-1,1],[-3,2],[-3,2],[-3,2],[2,2],[2,1],[4,1],[2,1],[0,1],[-1,2],[-5,2],[-5,2],[4,2],[4,1],[5,1],[4,1],[2,1],[0,2],[-3,2],[-5,1],[-5,1],[-3,2],[2,2],[-1,2],[0,4],[-5,2]]},
+  {"name":"Deck the Halls","bpm":116,"tone":3800,"bar":8,"scale":[0,4,7,12,16],"chords":[[0,7,12,16],[0,7,12,16],[-5,7,11,14],[0,7,12,16],[0,7,12,16],[0,7,12,16],[-5,7,11,14],[0,7,12,16],[-5,7,11,14],[0,7,12,16],[0,7,12,16],[-5,7,11,14],[0,7,12,16],[0,7,12,16],[-7,5,9,12],[0,7,12,16]],"tune":[[7,3],[5,1],[4,2],[2,2],[0,2],[2,2],[4,2],[0,2],[2,1],[4,1],[5,1],[2,1],[4,3],[2,1],[0,2],[-1,2],[0,4],[7,3],[5,1],[4,2],[2,2],[0,2],[2,2],[4,2],[0,2],[2,1],[4,1],[5,1],[2,1],[4,3],[2,1],[0,2],[-1,2],[0,4],[2,3],[4,1],[5,2],[2,2],[4,3],[5,1],[7,2],[2,2],[4,1],[6,1],[7,2],[9,1],[11,1],[12,2],[11,2],[9,2],[7,4],[7,3],[5,1],[4,2],[2,2],[0,2],[2,2],[4,2],[0,2],[9,1],[9,1],[9,1],[9,1],[7,3],[5,1],[4,2],[2,2],[0,4]]}];
+let mood = MOODS[0];
+const pitchOf = (n, o = 0) => 261.63 * 2 ** (n / 12 + o);
+function band(ac, out) {
+  const mix = ac.createGain(), warm = ac.createBiquadFilter(), squash = ac.createDynamicsCompressor();
+  const echo = ac.createConvolver(), wet = ac.createGain(), cache = new Map();
+  warm.frequency.value = 9000; wet.gain.value = 0.18; mix.gain.value = 0.8;
+  const room = ac.createBuffer(2, ac.sampleRate * 2.6, ac.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = room.getChannelData(ch);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3.2;
+  }
+  echo.buffer = room;
+  mix.connect(warm); warm.connect(squash); warm.connect(echo); echo.connect(wet); wet.connect(squash); squash.connect(out);
+  const hiss = ac.createBuffer(1, ac.sampleRate * 0.12, ac.sampleRate);
+  for (let i = 0, d = hiss.getChannelData(0); i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+  const pluck = (hz, t, loud, side = 0) => {
+    const pan = ac.createStereoPanner();
+    pan.pan.value = side; pan.connect(mix);
+    for (const [times, part, long] of [[1, 1, 1.4], [2, 0.35, 0.8], [3, 0.12, 0.45], [4.2, 0.06, 0.25]]) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = hz * times;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(loud * part * 0.6, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + long);
+      o.connect(g); g.connect(pan); o.start(t); o.stop(t + long);
+    }
+  };
+  const jingle = (t, loud) => {
+    const a = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    a.buffer = hiss; f.type = 'bandpass'; f.frequency.value = 7500; f.Q.value = 1.5; g.gain.value = loud;
+    a.connect(f); f.connect(g); g.connect(mix); a.start(t);
+  };
+  const tone = (hz, t, long, loud, kind) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = kind; o.frequency.value = hz;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(loud, t + long * 0.25); g.gain.linearRampToValueAtTime(0, t + long);
+    o.connect(g); g.connect(mix); o.start(t); o.stop(t + long);
+  };
+  const step = (n, t) => {
+    const BEAT = 30 / mood.bpm, bar = mood.bar;
+    warm.frequency.setTargetAtTime(9000, t, 0.3);
+    const length = mood.tune.reduce((sum, note) => sum + note[1], 0), at = n % length;
+    const chord = mood.chords[Math.floor(at / bar) % mood.chords.length];
+    if (at % bar === 0) {
+      tone(pitchOf(chord[0], -2), t, BEAT * bar, 0.13, 'sine');
+      for (const k of chord.slice(1)) tone(pitchOf(k, -1), t, BEAT * bar, 0.035, 'triangle');
+    }
+    if (at % 2 === 0) jingle(t, at % bar === 0 ? 0.3 : 0.16);
+    if (at % 2 === 0) pluck(pitchOf(chord[1 + at % bar / 2 % 3], -1), t, 0.16, -0.35);
+    let from = 0;
+    for (const [note, long] of mood.tune) {
+      if (from === at) pluck(pitchOf(note), t, 0.45, 0.25);
+      from += long;
+    }
+  };
+  const sweep = t => { for (let i = 0; i < 12; i++) pluck(pitchOf(mood.scale[i % 5], Math.floor(i / 5)), t + i * 0.055, 0.2, i / 8 - 0.7); };
+  return { step, sweep };
+}
+let audio = null, players = null, master = null, count = 0, nextAt = 0, playing = false;
+function pump() {
+  if (!playing || audio.state !== 'running') return;
+  if (nextAt < audio.currentTime) nextAt = audio.currentTime + 0.08;
+  while (nextAt < audio.currentTime + 0.6) { players.step(count++, nextAt); nextAt += 30 / mood.bpm; }
+}
+async function synth(on) {
+  if (on && !audio) {
+    const Kind = self.AudioContext || self.webkitAudioContext;
+    if (!Kind) return;
+    audio = new Kind(); master = audio.createGain(); master.gain.value = 0; master.connect(audio.destination);
+    players = band(audio, master); setInterval(pump, 150);
+  }
+  playing = on;
+  if (!audio) return;
+  master.gain.cancelScheduledValues(audio.currentTime);
+  master.gain.setTargetAtTime(on ? 0.9 : 0, audio.currentTime, on ? 0.4 : 0.15);
+  if (on) { await audio.resume().catch(() => {}); pump(); }
+}
+
+
+const PRIVATE = $('note').textContent, disc = new Audio();
+let songs = [], current = null, moodAt = 0, radio = null;
+let wave = null; // Spotify: { name, uri, at, len, paused, stamp }
+const store = work => new Promise((ok, no) => {
+  const open = indexedDB.open('newyear-songs', 1);
+  open.onupgradeneeded = () => open.result.createObjectStore('songs', { keyPath: 'id', autoIncrement: true });
+  open.onerror = () => no(open.error);
+  open.onsuccess = () => {
+    const act = open.result.transaction('songs', 'readwrite'), ask = work(act.objectStore('songs'));
+    act.oncomplete = () => { open.result.close(); ok(ask.result); };
+    act.onabort = act.onerror = () => { open.result.close(); no(act.error); };
+  };
+});
+function choose(track) {
+  current = track === current ? null : track;
+  disc.pause();
+  if (disc.src) { URL.revokeObjectURL(disc.src); disc.removeAttribute('src'); }
+  $('note').textContent = PRIVATE;
+  if (current && current.file) {
+    synth(false); if (radio) radio.pause();
+    disc.src = URL.createObjectURL(current.file);
+    disc.play().catch(e => { if (e.name !== 'AbortError') failed(track); });
+  } else {
+    if (current) { mood = current; count = 0; moodAt = performance.now(); if (radio) radio.pause(); }
+    synth(!!current);
+  }
+  showList();
+}
+function failed(track) {
+  if (current !== track) return;
+  current = null; showList();
+  $('note').textContent = 'Could not play "' + track.name + '". Try an MP3 file.';
+}
+disc.onended = () => { const i = songs.indexOf(current); if (i >= 0) { current = null; choose(songs[(i + 1) % songs.length]); } };
+function showList() {
+  $('list').replaceChildren(...[...MOODS, ...songs].map(track => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.textContent = track.name; b.setAttribute('aria-pressed', track === current);
+    b.onclick = () => { const n = [...$('list').children].indexOf(li); choose(track); $('list').children[n].firstChild.focus(); };
+    li.append(b);
+    if (track.file) {
+      const x = document.createElement('button');
+      x.textContent = 'Remove'; x.setAttribute('aria-label', 'Remove song ' + track.name);
+      x.onclick = () => {
+        if (track === current) choose(track);
+        songs = songs.filter(q => q !== track); showList();
+        if (track.id) store(q => q.delete(track.id)).catch(() => {});
+      };
+      li.append(x);
+    }
+    return li;
+  }));
+  $('sound').setAttribute('aria-pressed', !!current);
+}
+$('files').onchange = async e => {
+  const added = [...e.target.files].map(file => ({ name: file.name.replace(/\.[^.]+$/, ''), file }));
+  e.target.value = '';
+  if (!added.length) return;
+  songs.push(...added); choose(added[0]);
+  for (const track of added) {
+    try { track.id = await store(q => q.add({ name: track.name, file: track.file })); }
+    catch { $('note').textContent = 'The song is playing, but the browser would not save it: add it again after a reload.'; }
+  }
+};
+const panel = open => { $('tunes').hidden = !open; $('sound').setAttribute('aria-expanded', open); };
+$('sound').onclick = $('play').onclick = () => panel($('tunes').hidden);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('sheet').hidden && !$('tunes').hidden) { panel(false); $('sound').focus(); } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#tunes,#sound,#play,#dock')) panel(false); });
+showList();
+store(q => q.getAll()).then(all => { songs = [...all, ...songs]; showList(); }).catch(() => {});
+
+const INSIDE = !!self.claude || /claude/.test(location.hostname);
+const FIRST = 'Jingle Bells';
+let widget = null, asked = '', spun = false;
+const parseSpot = text => /(?:open\.spotify\.com\/(?:intl-[\w-]+\/)?(?:embed\/)?|spotify:)(track|album|playlist|artist|episode|show)[\/:](\w{22})/.exec(text);
+const say = (text, href) => {
+  $('hint').textContent = text + ' ';
+  if (href) { const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open in Spotify'; $('hint').append(a); }
+};
+let apiReady = null;
+const spotApi = () => apiReady ||= new Promise((ok, no) => {
+  self.onSpotifyIframeApiReady = ok;
+  const s = document.createElement('script');
+  s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.onerror = no; document.head.append(s);
+  setTimeout(no, 8000);
+});
+const titles = new Map();
+function heard(d, uri) {
+  const id = d.playingURI || uri;
+  if (!d.isPaused && current) choose(current);
+  if (d.isPaused && !d.position && !wave) return;
+  wave = { uri: id, name: titles.get(id) || 'Spotify', at: d.position / 1000, len: d.duration / 1000, paused: d.isPaused || d.isBuffering, stamp: performance.now() };
+  if (titles.has(id)) return;
+  titles.set(id, '');
+  fetch('https://open.spotify.com/oembed?url=' + encodeURIComponent(id)).then(q => q.json())
+    .then(q => { titles.set(id, String(q.title || '')); if (wave && wave.uri === id && q.title) wave.name = String(q.title); }).catch(() => {});
+}
+
+const dig = (o, test, depth = 0) => {
+  if (!o || typeof o !== 'object' || depth > 6) return;
+  for (const [k, v] of Object.entries(o)) { if (test(k, v)) return v; }
+  for (const v of Object.values(o)) { const hit = dig(v, test, depth + 1); if (hit !== undefined) return hit; }
+};
+let polling = null;
+async function ask() {
+  if (document.hidden) return;
+  try {
+    const mcp = await self.claude?.use?.('mcp');
+    if (!mcp) return;
+    const { payload } = await mcp.callTool('Spotify', 'get_currently_playing', {}), sec = v => +v / 1000;
+    const name = dig(payload, (k, v) => /^(name|title)$/.test(k) && typeof v === 'string');
+    if (!name) { wave = null; return; }
+    const at = dig(payload, k => /^(progress|position)(_?ms)?$/i.test(k)), len = dig(payload, k => /^duration(_?ms)?$/i.test(k));
+    const on = dig(payload, k => /^is_?playing$/i.test(k)), off = dig(payload, k => /^is_?paused$/i.test(k));
+    wave = { uri: 'claude:' + name, name, at: at === undefined ? null : sec(at), len: len === undefined ? null : sec(len), paused: on === false || off === true, stamp: performance.now() };
+  } catch {}
+}
+
+const SEARCH = 'https://sakura-weld.vercel.app/api/search';
+async function find(text, home) {
+  const onlyLinks = 'The player only opens links here. Find the song in Spotify, tap Share, copy the link and paste it here.';
+  if (!SEARCH) return say(onlyLinks, home);
+  say('Searching…');
+  try {
+    const r = await fetch(SEARCH + '?xmas=1&q=' + encodeURIComponent(text));
+    if (!r.ok) throw new Error(r.status);
+    const { tracks } = await r.json();
+    if (asked !== text) return;
+    if (!tracks.length) return say('Nothing found.', home);
+    if (radio) { radio.destroy(); radio = null; }
+    wave = null;
+    $('deck').replaceChildren(...tracks.map(t => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = t.artists + ' - ' + t.name;
+      b.onclick = () => spin('https://open.spotify.com/track/' + t.id);
+      return b;
+    }));
+    say('Pick a song.', home);
+  } catch { if (asked === text) say('Search did not respond. Paste a song link.', home); }
+}
+async function spin(text) {
+  const link = parseSpot(text), home = 'https://open.spotify.com/' + (link ? link[1] + '/' + link[2] : 'search/' + encodeURIComponent(text));
+  asked = text;
+  if (!INSIDE) {
+    if (!link) return find(text, home);
+    const uri = 'spotify:' + link[1] + ':' + link[2];
+    say('Press Play in the player. If you only hear 30 seconds, log in to Spotify in this browser.', home);
+    wave = null;
+    try {
+      const api = await spotApi();
+      if (asked !== text) return;
+      if (radio) radio.destroy();
+      const seat = document.createElement('div'); $('deck').replaceChildren(seat);
+      api.createController(seat, { uri, width: '100%', height: link[1] === 'track' ? 152 : 352, theme: 'dark' }, c => {
+        radio = c;
+        c.addListener('playback_update', e => heard(e.data, uri));
+      });
+    } catch {
+      const f = document.createElement('iframe');
+      f.src = 'https://open.spotify.com/embed/' + link[1] + '/' + link[2] + '?theme=0';
+      f.height = link[1] === 'track' ? 152 : 352; f.title = 'Spotify player';
+      f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      $('deck').replaceChildren(f);
+    }
+  } else {
+    say('Connecting to Spotify…');
+    const call = { server: 'Spotify', tool: 'search', input: { prompt: link ? home : text, language: 'en-US', limit: 5 }, theme: 'dark' };
+    try {
+      if (widget) await widget.update(call);
+      else {
+        const embed = await self.claude?.use?.('embed');
+        widget = await embed?.render?.($('deck'), call) || null;
+        widget?.onStatus?.(e => { if (e.status === 'blocked' || e.status === 'fallback') say('The Spotify panel is not available here. Check that Spotify is connected in Claude settings.', home); });
+      }
+      if (asked !== text) return;
+      if (widget) say('This is your Spotify account connected to Claude.', home);
+      else say('The Spotify panel does not work in this window.', home);
+    } catch { say('Spotify did not respond. Try again.', home); }
+  }
+  try { localStorage.setItem('newyear-spotify', text); } catch {}
+}
+const showSpot = open => {
+  $('spot').hidden = !open; $('green').setAttribute('aria-expanded', open);
+  if (!open) return;
+  if (!spun) {
+    spun = true;
+    if (INSIDE && !polling) { ask(); polling = setInterval(ask, 15000); }
+    let last = null;
+    try { last = localStorage.getItem('newyear-spotify'); } catch {}
+    spin(last || FIRST);
+  }
+};
+$('want').placeholder = INSIDE ? 'Song, artist or mood' : SEARCH ? 'Christmas song or artist' : 'Link to a song or playlist';
+$('green').onclick = () => showSpot($('spot').hidden);
+$('fold').onclick = () => { showSpot(false); $('green').focus({ preventScroll: true }); };
+$('ask').onsubmit = e => { e.preventDefault(); const text = $('want').value.trim(); if (!text) return; if (!INSIDE && parseSpot(text)) return say('Only Christmas songs here: search by name.'); spin(text); };
+
+document.addEventListener('visibilitychange', () => {
+  if (audio) document.hidden ? audio.suspend() : playing && audio.resume();
+});
+
+
+function playingNow() {
+  if (current && current.file) return { key: 'file:' + current.name, name: current.name, at: disc.currentTime, len: disc.duration || 0, live: !disc.paused, seek: t => { disc.currentTime = t; } };
+  if (current) return { key: 'mood', name: current.name, at: (performance.now() - moodAt) / 1000, len: 0, live: true };
+  if (!wave) return null;
+  const at = wave.at === null ? null : wave.at + (wave.paused ? 0 : (performance.now() - wave.stamp) / 1000);
+  return { key: wave.uri, name: wave.name, at: wave.len && at !== null ? Math.min(at, wave.len) : at, len: wave.len || 0, live: !wave.paused, seek: radio && (t => radio.seek(Math.floor(t))) };
+}
+const mmss = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+
+
+const POEM = ['The windows sleep, the streets are still,', 'the snow comes softly down.', 'The lights are glowing on the tree', 'all over town.', '',
+  'The sleigh bells ring up in the sky,', 'the reindeer climb and fly.', 'They carry gifts for you and me', 'as they go by.', '',
+  'So let the new year find your door', 'with warmth and joy and cheer.', 'May every wish you hold tonight', 'come true this year.', ''];
+let book = {}, lyric = [], shown = null, active = -1, holdTill = 0, slideY = 0, marking = -1;
+try { book = JSON.parse(localStorage.getItem('newyear-words')) || {}; } catch {}
+function parseWords(text) {
+  const timed = [], plain = [];
+  for (const row of text.replace(/\r/g, '').split('\n')) {
+    const marks = [...row.matchAll(/\[(\d+):(\d+(?:[.:]\d+)?)\]/g)], words = row.replace(/\[[^\]]*\]/g, '').trim();
+    for (const m of marks) timed.push({ t: +m[1] * 60 + +m[2].replace(':', '.'), text: words });
+    if (!marks.length && !/^\[\w+:.*\]$/.test(row.trim())) plain.push({ t: null, text: words });
+  }
+  return timed.length ? timed.sort((a, b) => a.t - b.t) : plain;
+}
+function spread(rows, len) {
+  const size = rows.map(q => q.text ? q.text.length + 14 : 10), all = size.reduce((a, b) => a + b, 0);
+  let sum = 0;
+  return rows.map((q, i) => { const t = len * (0.06 + 0.88 * sum / all); sum += size[i]; return { t, text: q.text }; });
+}
+function openWords(now) {
+  const key = now ? now.key : 'mood', rough = key !== 'mood' && book[key] && book[key].some(q => q.t === null);
+  const stamp = key + '|' + (rough ? Math.round(now.len) : '');
+  if (stamp === shown) return;
+  shown = stamp; active = -1;
+  lyric = key === 'mood' ? POEM.map((text, i) => ({ t: 1.5 + i * 4.4, text })) : !book[key] ? [] : rough ? spread(book[key], now.len || 200) : book[key];
+  const rows = lyric.map((q, i) => {
+    const b = document.createElement('button');
+    b.textContent = q.text; if (!q.text) { b.className = 'gap'; b.tabIndex = -1; b.setAttribute('aria-hidden', true); }
+    b.onclick = () => { const p = playingNow(); if (p && p.seek && marking < 0) { p.seek(lyric[i].t); holdTill = 0; } };
+    return b;
+  });
+  if (!rows.length) {
+    const p = document.createElement('p'), b = document.createElement('button');
+    p.textContent = 'No lyrics for this song yet.'; b.textContent = 'Add lyrics'; b.className = 'on'; b.onclick = () => sheet(true);
+    rows.push(b, p);
+  }
+  $('words').replaceChildren(...rows); $('words').scrollTop = slideY = 0;
+}
+let last = null;
+$('mute').onclick = () => {
+  if (current) { last = current; choose(current); }
+  else if (radio && wave && !wave.paused) radio.pause();
+  else if (last) choose(last);
+  else { showSpot(true); radio?.play?.(); }
+  follow(0);
+};
+function follow(dt) {
+  put($('mute'), current || wave && !wave.paused ? 'Stop music' : 'Play music');
+  const now = playingNow(), mini = $('mini');
+  mini.hidden = !now; document.body.classList.toggle('busy', !!now);
+  if (now) {
+    mini.classList.toggle('live', now.live);
+    put($('name'), now.name);
+    put($('time'), now.at === null ? (now.live ? 'playing' : 'paused') : mmss(now.at) + (now.len ? ' / ' + mmss(now.len) : ''));
+    $('bar').style.transform = 'scaleX(' + (now.len && now.at !== null ? clamp(now.at / now.len) : 0) + ')';
+  }
+  if (!document.body.classList.contains('song')) return;
+  openWords(now);
+  if (!lyric.length) return;
+  const loopLen = 1.5 + POEM.length * 4.4;
+  const t = !now ? clock : now.key === 'mood' ? now.at % loopLen : now.at || 0;
+  let i = -1;
+  if (marking >= 0) i = marking - 1; else while (i + 1 < lyric.length && lyric[i + 1].t <= t) i++;
+  if (marking < 0) while (i > 0 && !lyric[i].text) i--;
+  const rows = $('words').children;
+  if (i !== active) {
+    active = i;
+    [...rows].forEach((e, k) => { e.classList.toggle('on', k === i); e.classList.toggle('near', Math.abs(k - i) === 1); });
+  }
+ 
+  const box = $('words');
+  if (performance.now() < holdTill) { slideY = box.scrollTop; return; }
+  const e = rows[Math.max(0, i)], goal = clamp(e.offsetTop + e.offsetHeight / 2 - box.clientHeight * (tall ? 0.4 : 0.46), 0, box.scrollHeight);
+  slideY += (goal - slideY) * (still ? 1 : 1 - Math.exp(-dt * 3.2));
+  box.scrollTop = slideY;
+}
+for (const n of ['wheel', 'touchmove']) $('words').addEventListener(n, () => { holdTill = performance.now() + 3500; }, { passive: true });
+$('words').addEventListener('keydown', e => { if (/Arrow|Page|Home|End/.test(e.key)) holdTill = performance.now() + 3500; });
+const saveBook = () => { try { localStorage.setItem('newyear-words', JSON.stringify(book)); } catch {} shown = null; };
+let sheetKey = null;
+function sheet(open) {
+  $('sheet').hidden = !open;
+  if (!open) return;
+  const now = playingNow(), real = now && now.key !== 'mood';
+  sheetKey = real ? now.key : null;
+  $('whose').textContent = real ? 'Now playing: ' + now.name : 'Play your own song or Spotify first: lyrics are attached to the song that is playing.';
+  $('paper').value = real && book[sheetKey] ? book[sheetKey].map(q => q.t === null ? q.text : '[' + String(Math.floor(q.t / 60)).padStart(2, '0') + ':' + (q.t % 60).toFixed(2).padStart(5, '0') + '] ' + q.text).join('\n') : '';
+  for (const id of ['paper', 'keep', 'mark']) $(id).disabled = !real;
+  (real ? $('paper') : $('shut')).focus();
+}
+function keepWords(bare) {
+  let rows = parseWords($('paper').value.trim());
+  if (bare) rows = rows.filter(q => q.text).map(q => ({ t: null, text: q.text }));
+  if (rows.some(q => q.text)) book[sheetKey] = rows; else delete book[sheetKey];
+  saveBook(); sheet(false); return rows;
+}
+$('keep').onclick = () => keepWords(false);
+$('shut').onclick = () => sheet(false);
+$('mark').onclick = () => {
+  const now = playingNow();
+  if (!now || !keepWords(true).length || !book[sheetKey]) return;
+  if (now.seek) now.seek(0);
+  marking = 0; nextMark();
+};
+function nextMark() {
+  const rows = book[sheetKey], done = marking >= rows.length;
+  if (done) { marking = -1; saveBook(); }
+  $('beat').hidden = done;
+  if (!done) { $('beat').textContent = 'Now: ' + rows[marking].text; $('beat').focus(); }
+}
+$('beat').onclick = () => {
+  const now = playingNow();
+  if (!now || now.key !== sheetKey || now.at === null) return;
+  book[sheetKey][marking].t = Math.max(0, now.at - 0.15); marking++; nextMark();
+};
+function stopMark() {
+  if (marking < 0) return;
+  for (const q of book[sheetKey]) q.t = null;
+  marking = -1; $('beat').hidden = true; saveBook();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { stopMark(); sheet(false); } });
+
+
+let calm = 0;
+const awake = () => { document.body.classList.remove('idle'); clearTimeout(calm); calm = setTimeout(() => {
+  if ($('tunes').hidden && $('spot').hidden && $('sheet').hidden && marking < 0) document.body.classList.add('idle');
+}, 4000); };
+for (const n of ['pointermove', 'pointerdown', 'keydown']) document.addEventListener(n, awake, { passive: true });
+function route() {
+  const on = location.hash === '#song', was = document.body.classList.contains('song');
+  document.body.classList.toggle('song', on);
+  if (on) { shown = null; awake(); } else if (was) { stopMark(); sheet(false); if (!location.hash || location.hash === '#top') scrollTo(0, 0); }
+  if (still) { aim(1); draw(); }
+}
+addEventListener('hashchange', route);
+const ACTS = { song: () => { location.hash = 'song'; }, site: () => { location.hash = 'top'; }, tunes: () => { showSpot(false); panel($('tunes').hidden); },
+  spot: () => { panel(false); showSpot($('spot').hidden); }, sheet: () => { panel(false); showSpot(false); sheet(true); } };
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) ACTS[b.dataset.act](); });
+$('mini').onclick = () => ACTS[current ? 'tunes' : 'spot']();
+
+
+function tick(dt) {
+  clock += dt; gust *= Math.exp(-dt * 0.55);
+  yaw = 0.42 * Math.sin(clock * 0.32); drag += glide * dt; glide *= Math.exp(-dt * 2.5);
+  fly(dt);
+}
+function restart() {
+  clock = 0; gust = 0; drag = 0; glide = 0;
+  petals.forEach(f => fresh(f));
+  if (still) { for (let i = 0; i < 240; i++) tick(1 / 30); draw(); }
+}
+let before = 0, debt = 0;
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (now - before < 30) return;
+  const dt = Math.min(0.06, (now - before) / 1000); before = now;
+  aim(1 - Math.exp(-dt * 6)); tick(dt); draw(); follow(dt);
+  debt += dt * 48; if (debt >= 1) { type(debt | 0); debt %= 1; }
+}
+let hold = null;
+view.addEventListener('pointerdown', e => { hold = e.clientX; view.setPointerCapture(e.pointerId); });
+view.addEventListener('pointermove', e => {
+  if (hold === null) return;
+  const d = (e.clientX - hold) * 0.008; hold = e.clientX; drag += d; glide = still ? 0 : d * 20;
+  if (still) draw();
+});
+for (const n of ['pointerup', 'pointercancel']) view.addEventListener(n, () => { hold = null; });
+view.addEventListener('keydown', e => {
+  const d = { ArrowLeft: -0.15, ArrowRight: 0.15 }[e.key];
+  if (d) { drag += d; e.preventDefault(); if (still) draw(); }
+});
+function blow() {
+  if (playing) players.sweep(audio.currentTime + 0.02);
+  gust = 1;
+  for (let i = 0; i < 3; i++) boom();
+  if (still) { for (let i = 0; i < 40; i++) tick(1 / 30); draw(); }
+}
+$('wind').onclick = $('wind2').onclick = blow;
+$('again').onclick = restart;
+new ResizeObserver(() => { resize(); if (zbuf) { aim(1); draw(); } }).observe($('stage'));
+resize(); aim(1); newLine(); type(2200); restart();
+if (still) setInterval(() => follow(0.25), 250);
+route();
+const begin = e => { // браузер разрешает звук только после первого касания
+  removeEventListener('pointerup', begin, true); removeEventListener('keydown', begin, true);
+  if (!current && !e.target.closest?.('#sound,#play,#tunes,#green,#spot,#dock,#lang,input,textarea')) { showSpot(true); radio?.play?.(); }
+};
+spun = true; spin('https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn'); // плеер готовится заранее, пока панель скрыта
+addEventListener('pointerup', begin, true); addEventListener('keydown', begin, true);
+if (still) addEventListener('scroll', () => { aim(1); draw(); }, { passive: true });
+$('count').textContent = COUNT.toLocaleString('en-US');
+self.newyear = { points: COUNT, band, set mood(i) { mood = MOODS[i]; }, get beat() { return 30 / mood.bpm; }, disc, seek(t) { aim(1); while (clock < t) tick(1 / 30); draw(); } };
+if (!still) requestAnimationFrame(loop);
+}</script>
+<script>{
+// пока адрес пустой (предпросмотр), пожелания хранятся только в этом браузере
+const WISHES = '';
+const el = id => document.getElementById(id), note = text => { el('wish-note').textContent = text; };
+const local = () => { try { return JSON.parse(localStorage.getItem('newyear-wishes')) || []; } catch { return []; } };
+function card(w) {
+  const li = document.createElement('li'), to = document.createElement('b'), from = document.createElement('small');
+  to.textContent = 'To ' + w.to; from.textContent = w.from ? 'from ' + w.from : '';
+  li.append(to, document.createElement('br'), w.text, from);
+  return li;
+}
+const show = list => el('wall').replaceChildren(...list.map(card));
+if (WISHES) fetch(WISHES).then(r => r.json()).then(d => show(d.wishes)).catch(() => note('Wishes are unavailable right now.'));
+else { show(local()); note('Preview: wishes are saved only in this browser.'); }
+el('wish').onsubmit = async e => {
+  e.preventDefault();
+  const { wish, error } = self.censor.check({ to: el('to').value, text: el('words-to').value, from: el('from').value });
+  if (error) return note(error);
+  const button = el('wish').querySelector('button');
+  button.disabled = true;
+  try {
+    if (WISHES) {
+      const r = await fetch(WISHES, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(wish) });
+      const data = await r.json();
+      if (!r.ok) return note(data.error);
+    } else { try { localStorage.setItem('newyear-wishes', JSON.stringify([wish, ...local()].slice(0, 50))); } catch {} }
+    el('wall').prepend(card(wish)); el('wish').reset(); note('Your wish is on the wall.');
+  } catch { note('Could not send. Try again.'); }
+  finally { button.disabled = false; }
+};
+}</script>
+<style>#lang{background:none;padding:0;width:44px;min-height:44px;font-size:15px}</style>
+<script>{
+const RU = new Map([["Stop music","Выключить музыку"],["Play music","Включить музыку"],["Happy New Year!","С Новым годом!"],["Happy New Year","С Новым годом"],["Santa flies his sleigh around the tree while an elf waves. Turn the scene with a mouse, finger or arrow keys","Санта летает на санях вокруг ёлки, эльф машет рукой. Поворачивайте сцену мышью, пальцем или стрелками"],["Sections","Разделы"],["Santa","Санта"],["Snow","Снег"],["Elf","Эльф"],["Wishes","Пожелания"],["Code","Код"],["Choose music","Выбрать музыку"],["Music","Музыка"],["Only Christmas songs play here.","Здесь играют только рождественские песни."],["Hide","Свернуть"],["Spotify link or song name","Ссылка Spotify или название песни"],["Search","Найти"],["Lyrics","Текст"],["Now playing","Что играет"],["Back to site","К сайту"],["Song lines","Строки песни"],["Paste the lines here, one per line. Timed LRC works too: [00:12.50] line","Вставьте строки сюда, каждую с новой строки. Подойдёт и LRC со временем: [00:12.50] строка"],["Save","Сохранить"],["Save and time to the music","Сохранить и разметить под музыку"],["Close","Закрыть"],["Lyrics are stored only in this browser. While timing, press the button or Space at the start of each line.","Текст хранится только в этом браузере. При разметке нажимайте кнопку или пробел в начале каждой строки."],["The lights are on and Santa is circling the tree in his sleigh. Tap anywhere to open the player with Mariah Carey.","Горит гирлянда, Санта облетает ёлку на санях. Коснитесь экрана, и откроется плеер с Mariah Carey."],["Song mode","Режим песни"],["Stir up a blizzard","Поднять метель"],["The sleigh is on its way","Сани уже в пути"],["Four reindeer, a sack of presents and one night for the whole world. The lead reindeer has a red nose so nobody gets lost.","Четыре оленя, мешок подарков и одна ночь на всю Землю. У переднего оленя красный нос, чтобы не заблудиться."],["Start again","Запустить заново"],["Snow all night long","Снег идёт всю ночь"],["Stir up a blizzard and watch the flakes sweep past the tree and the presents.","Поднимите метель, и хлопья полетят мимо ёлки и подарков."],["Another gust","Ещё порыв"],["Oops, the elf fell off!","Ой, эльф выпал!"],["He leaned out too far and landed head first in the snow. No worries: he hops back into the sleigh every time.","Слишком сильно высунулся и воткнулся головой в сугроб. Ничего страшного: каждый раз он запрыгивает обратно в сани."],["Leave a warm wish","Оставьте тёплое пожелание"],["Who is it for?","Кому?"],["Who is it for","Кому"],["Your warm words","Тёплые слова"],["Your name (optional)","Ваше имя (необязательно)"],["Your name","Ваше имя"],["Send wish","Отправить пожелание"],["Preview: wishes are saved only in this browser.","Предпросмотр: пожелания сохраняются только в этом браузере."],["Your wish is on the wall.","Ваше пожелание на стене."],["Write who it is for and a few warm words.","Напишите, кому это, и пару тёплых слов."],["No links, handles or phone numbers, please.","Пожалуйста, без ссылок, ников и телефонов."],["Only kind words here. Please rephrase your wish.","Здесь только добрые слова. Перефразируйте пожелание."],["Too many wishes at once. Try again in a few minutes.","Слишком много пожеланий сразу. Попробуйте через несколько минут."],["Wishes are unavailable right now.","Пожелания сейчас недоступны."],["Could not send. Try again.","Не отправилось. Попробуйте ещё раз."],["The site types itself","Сайт печатает сам себя"],["This is its own source code:","Это его собственный исходник:"],["points in space, with light and shadow and not a single library.","точек в пространстве, свет и тени без единой библиотеки."],["New Year mosaic, 2027","Новогодняя мозаика, 2027"],["Back up to the tree","Наверх, к ёлке"],["Remove","Убрать"],["Open in Spotify","Открыть в Spotify"],["Searching…","Ищу…"],["Nothing found.","Ничего не нашлось."],["Pick a song.","Выберите песню."],["Search did not respond. Paste a song link.","Поиск не ответил. Попробуйте ещё раз."],["Only Christmas songs here: search by name.","Здесь только рождественские песни: ищите по названию."],["Press Play in the player. If you only hear 30 seconds, log in to Spotify in this browser.","Нажмите Play в плеере. Если играет только 30 секунд, войдите в Spotify в этом браузере."],["Spotify player","Плеер Spotify"],["Christmas song or artist","Рождественская песня или артист"],["No lyrics for this song yet.","Для этой песни ещё нет текста."],["Add lyrics","Добавить текст"],["playing","играет"],["paused","пауза"],["Play your own song or Spotify first: lyrics are attached to the song that is playing.","Сначала включите Spotify: текст привязывается к той песне, что играет."],["The windows sleep, the streets are still,","Уснули окна и дворы,"],["the snow comes softly down.","и снег ложится не спеша."],["The lights are glowing on the tree","Горят на ёлочке шары,"],["all over town.","и ждёт чудес душа."],["The sleigh bells ring up in the sky,","Звенят бубенчики вдали,"],["the reindeer climb and fly.","летят олени над трубой."],["They carry gifts for you and me","Они подарки привезли"],["as they go by.","для нас с тобой."],["So let the new year find your door","Пусть новый год войдёт в твой дом"],["with warmth and joy and cheer.","теплом, удачей и добром."],["May every wish you hold tonight","Всё, что задумано тобой,"],["come true this year.","пускай исполнится зимой."]]);
+const PREFIX = [['Now playing: ', 'Сейчас играет: '], ['Now: ', 'Сейчас: '], ['Remove song ', 'Убрать песню '], ['To ', 'Кому: '], ['from ', 'От: ']];
+let lang = 'en';
+try { lang = localStorage.getItem('newyear-lang') || 'en'; } catch {}
+function ru(value) {
+  const core = value.trim();
+  if (!core) return value;
+  let out = RU.get(core);
+  if (out === undefined) { const hit = PREFIX.find(p => core.startsWith(p[0].trim() + ' ')); if (hit) out = hit[1] + core.slice(hit[0].length); }
+  return out === undefined ? value : value.replace(core, () => out);
+}
+const memory = new WeakMap(); // что было по-английски и что мы показали
+function turn(node, key, now, set) {
+  const seen = memory.get(node) || memory.set(node, {}).get(node);
+  const original = seen[key] && seen[key].shown === now ? seen[key].original : now;
+  const shown = lang === 'ru' ? ru(original) : original;
+  seen[key] = { original, shown };
+  if (shown !== now) set(shown);
+}
+const skip = el => !el || el.closest('script,style,#code,#name,#list li button:first-child') || el.closest('#wall') && !el.matches('b,small');
+function walk(root) {
+  if (root.nodeType === 3) { if (!skip(root.parentElement)) turn(root, 'text', root.data, v => { root.data = v; }); return; }
+  if (root.nodeType !== 1) return;
+  for (const name of ['placeholder', 'aria-label', 'title']) {
+    const value = root.getAttribute(name);
+    if (value) turn(root, name, value, v => root.setAttribute(name, v));
+  }
+  for (const child of root.childNodes) walk(child);
+}
+const button = document.getElementById('lang');
+function apply() {
+  document.documentElement.lang = lang;
+  button.textContent = lang === 'ru' ? 'EN' : 'RU';
+  button.setAttribute('aria-label', lang === 'ru' ? 'Switch to English' : 'Переключить на русский');
+  document.title = lang === 'ru' ? 'С Новым годом!' : 'Happy New Year!';
+  walk(document.body);
+}
+new MutationObserver(list => {
+  for (const m of list) {
+    if (m.type === 'childList') m.addedNodes.forEach(walk);
+    else if (m.target !== button) walk(m.target);
+  }
+}).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title'] });
+button.onclick = () => { lang = lang === 'ru' ? 'en' : 'ru'; try { localStorage.setItem('newyear-lang', lang); } catch {} apply(); };
+apply();
+}</script>
+<style>body:not(.song) #dock>button#mute:not(#mini){position:fixed;top:62px;right:clamp(12px,5vw,72px);min-height:44px;padding:0 14px}body:not(.song) #tunes{top:114px;max-height:calc(100vh - 140px)}</style>
+</body></html>
