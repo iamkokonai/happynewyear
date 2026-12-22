@@ -1115,8 +1115,8 @@ self.newyear = { points: COUNT, band, set mood(i) { mood = MOODS[i]; }, get beat
 if (!still) requestAnimationFrame(loop);
 }</script>
 <script>{
-// пока адрес пустой (предпросмотр), пожелания хранятся только в этом браузере
-const WISHES = '';
+// пожелания хранятся на сервере и видны всем
+const WISHES = 'https://happynewyear-seven-rho.vercel.app/api/wishes';
 const el = id => document.getElementById(id), note = text => { el('wish-note').textContent = text; };
 const local = () => { try { return JSON.parse(localStorage.getItem('newyear-wishes')) || []; } catch { return []; } };
 function card(w) {
