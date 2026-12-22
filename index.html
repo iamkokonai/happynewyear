@@ -866,7 +866,7 @@ async function spin(text) {
       api.createController(seat, { uri, width: '100%', height: 80, theme: 'dark' }, c => {
         radio = c;
         c.addListener('playback_update', e => heard(e.data, uri));
-        if (!self.tried) { self.tried = true; c.addListener('ready', () => c.play()); } // где браузер разрешает, играет сразу
+        if (!self.tried) { self.tried = true; c.addListener('ready', () => { if (document.getElementById('clip').hidden) c.play(); }); } // где браузер разрешает, играет сразу
       });
     } catch {
       const f = document.createElement('iframe');
@@ -1221,6 +1221,7 @@ el('itstime').onclick = () => {
   el('clip-close').focus();
 };
 el('clip-close').onclick = close;
+el('itstime').onclick(); // при открытии сайта
 addEventListener('keydown', e => { if (e.key === 'Escape' && !clip.hidden) close(); });
 }</script>
 </body></html>
